@@ -21,23 +21,30 @@ const mediaList = [
     {
         "title": "Elephants Dream",
         "streamId": "elephants",
-        "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/CastVideos/hls/ElephantsDream.m3u8",
-        "imageUrl": "https://vizbee.s3.amazonaws.com/images/demoapp/elephantsdream.jpg",
+        "streamUrl": "https://d2zihajmogu5jn.cloudfront.net/elephantsdream/hls/ed_hd.m3u8",
+        "imageUrl": "https://s3.amazonaws.com/vizbee/images/demoapp/elephants_dream.jpg",
         "isLive": false
     },
     {
         "title": "Tears of Steel",
         "streamId": "tears",
-        "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/CastVideos/hls/TearsOfSteel.m3u8",
-        "imageUrl": "https://vizbee.s3.amazonaws.com/images/demoapp/tearsofsteel.png",
+        "streamUrl": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
+        "imageUrl": "https://s3.amazonaws.com/vizbee/images/demoapp/20732e42e9cec9dcf99dc305cb6615e3.jpg",
         "isLive": false
     },
     {
         "title": "Akamai Live Stream",
         "streamId": "akamai-live-stream",
-        "streamUrl": "https://livecmaftest1.akamaized.net/cmaf/live/2099281/abr6s/master.m3u8",
-        "imageUrl": "https://vizbee.s3.amazonaws.com/images/demoapp/akamai-live.jpg",
+        "streamUrl": "https://ireplay.tv/test/blender.m3u8",
+        "imageUrl": "https://chiefit.me/wp-content/uploads/2018/04/Akamai-Logo835x396.jpg",
         "isLive": true
+    },
+    {
+        "title": "Sintel",
+        "streamId": "sintel",
+        "streamUrl": "https://www.peach.themazzone.com/durian/movies/sintel-1280-surround.mp4",
+        "imageUrl": "https://s3.amazonaws.com/vizbee/images/demoapp/sintel.jpg",
+        "isLive": false
     }
 ];
 
