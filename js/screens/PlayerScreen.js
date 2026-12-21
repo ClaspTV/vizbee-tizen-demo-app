@@ -28,6 +28,7 @@ export default class PlayerScreen {
         // Add all necessary (and loaded) modules to the player core
         bitmovin.player.core.Player.addModule(window.bitmovin.player.polyfill.default);
         bitmovin.player.core.Player.addModule(window.bitmovin.player['engine-bitmovin'].default);
+        bitmovin.player.core.Player.addModule(window.bitmovin.player['engine-native'].default); // progressive MP4 playback
         bitmovin.player.core.Player.addModule(window.bitmovin.player['container-mp4'].default);
         bitmovin.player.core.Player.addModule(window.bitmovin.player['container-ts'].default);
         bitmovin.player.core.Player.addModule(window.bitmovin.player.mserenderer.default);
@@ -175,10 +176,7 @@ export default class PlayerScreen {
      */
     handleStartVideo(currentVideoIndex) {
         this.currentPlayingVideoInfo = this.mediaList[currentVideoIndex];
-        const source = {
-            title: this.currentPlayingVideoInfo.title,
-            hls: this.currentPlayingVideoInfo.streamUrl,
-        };
+        const source = this.getSource(this.currentPlayingVideoInfo);
         this.player.load(source);
     }
 
@@ -233,15 +231,27 @@ export default class PlayerScreen {
     }
 
     /**
+     * Build the player source for a video: an MP4 file is a progressive source, anything else is HLS.
+     * @param {Object} videoInfo - Video information with title and streamUrl.
+     * @returns {Object} The Bitmovin source config.
+     */
+    getSource(videoInfo) {
+        const source = { title: videoInfo.title };
+        if (/\.mp4($|\?)/i.test(videoInfo.streamUrl)) {
+            source.progressive = videoInfo.streamUrl;
+        } else {
+            source.hls = videoInfo.streamUrl;
+        }
+        return source;
+    }
+
+    /**
      * Handle deeplink video playback.
      * @param {Object} deeplinkVideoInfo - Video information from the deeplink.
      */
     handleDeeplink(deeplinkVideoInfo) {
         this.currentPlayingVideoInfo = deeplinkVideoInfo;
-        let source = {
-            title: this.currentPlayingVideoInfo.title,
-            hls: this.currentPlayingVideoInfo.streamUrl,
-        };
+        let source = this.getSource(this.currentPlayingVideoInfo);
         if(!this.currentPlayingVideoInfo.isLive 
             && !isNaN(this.currentPlayingVideoInfo.startPosition)
             && this.currentPlayingVideoInfo.startPosition > 0) {
